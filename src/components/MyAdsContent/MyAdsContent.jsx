@@ -40,6 +40,14 @@ export function MyAdsContent() {
     setSelectedAd(dataEdit);
   };
 
+  const onDelete = (dataDelete) => {
+    setData((prev) => {
+      const arrayResult = prev.filter((item) => item.id !== dataDelete.id);
+
+      return arrayResult;
+    });
+  };
+
   const columns = [
     {
       key: "title",
@@ -62,7 +70,7 @@ export function MyAdsContent() {
       key: "local",
       label: "Localização",
     },
-    EditTable({ onEdit }),
+    EditTable({ onEdit, onDelete }),
   ];
 
   return (
@@ -76,7 +84,7 @@ export function MyAdsContent() {
           />
         </div>
       )}
-      <div style={{height: "var(--header-height)"}}>
+      <div style={{ height: "var(--header-height)" }}>
         <header className="d-flex justify-content-between">
           <h3>Meus Anúncios</h3>
           <CustomButton

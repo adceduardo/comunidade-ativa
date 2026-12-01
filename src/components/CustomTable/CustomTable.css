@@ -48,12 +48,12 @@
     }
 
     .edit-table {
-      display: flex;
+      display: flex;      
       justify-content: space-around;
 
       svg:hover {
         cursor: pointer;
-        filter: brightness(1.25);
+        filter: brightness(1.40);
         transform: scale(1.08);
       }
     }
@@ -67,5 +67,10 @@
     padding: 32px;
     box-shadow: 0px 0px 8px var(--bs-gray-700);
     border-radius: 8px;
+  
+    h1{
+      font-size: 1.7rem;
+      align-content: center;
+    }
   }
 }
