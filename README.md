@@ -1,16 +1,41 @@
-# React + Vite
+<p align="left">
+  <a href="#pt-br">Português</a> • 
+  <a href="#en-us">English</a>
+</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+<a id="pt-br"></a>
+# 👤 Comunidade Ativa
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> Plataforma web desenvolvida para troca de serviços e divulgação de anúncios comunitários, conectando moradores e prestadores de serviços locais de forma simples e organizada.
 
-## React Compiler
+🚧 **Status do Projeto:** Em desenvolvimento (Frontend estruturado e Backend em construção).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🎯 Sobre o Projeto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+O **Comunidade Ativa** é uma aplicação full-stack focada em facilitar a divulgação, busca e gerenciamento de serviços dentro da comunidade. O objetivo principal é oferecer uma interface clara, rápida e acessível para que usuários possam publicar anúncios, gerenciar suas ofertas e encontrar soluções locais.
+
+### 📸 Demonstração
+<img width="1920" height="913" alt="image" src="https://github.com/user-attachments/assets/c8d3289d-9af0-47f4-b5b3-86a60431461e" />
+<img width="1920" height="912" alt="image" src="https://github.com/user-attachments/assets/89d2c893-7572-4e1b-a35e-2c9274d8b733" />
+
+
+
+
+### ✨ Principais Funcionalidades
+
+* 📋 **Vitrine de Anúncios:** Visualização clara e organizada dos serviços disponíveis.
+* 🛠️ **Gerenciamento de Anúncios:** Tabela dinâmica para criação, edição e exclusão de ofertas.
+* 🔗 **Arquitetura Full-Stack:** Separação modular entre aplicação cliente (`/frontend`) e API REST (`/backend`).
+
+---
+
+## 📁 Estrutura do Repositório
+
+```text
+comunidade-ativa/
+├── frontend/    # Aplicação web em React + Vite
+└── backend/     # API REST e regras de negócio (em desenvolvimento)
