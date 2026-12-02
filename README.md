@@ -19,8 +19,14 @@
 O **Comunidade Ativa** é uma aplicação full-stack focada em facilitar a divulgação, busca e gerenciamento de serviços dentro da comunidade. O objetivo principal é oferecer uma interface clara, rápida e acessível para que usuários possam publicar anúncios, gerenciar suas ofertas e encontrar soluções locais.
 
 ### 📸 Demonstração
-<img width="1920" height="913" alt="image" src="https://github.com/user-attachments/assets/c8d3289d-9af0-47f4-b5b3-86a60431461e" />
-<img width="1920" height="912" alt="image" src="https://github.com/user-attachments/assets/89d2c893-7572-4e1b-a35e-2c9274d8b733" />
+<img width="1920" height="450" alt="image" src="https://github.com/user-attachments/assets/c8d3289d-9af0-47f4-b5b3-86a60431461e" />
+
+
+---
+
+
+
+<img width="1920" height="450" alt="image" src="https://github.com/user-attachments/assets/89d2c893-7572-4e1b-a35e-2c9274d8b733" />
 
 
 
