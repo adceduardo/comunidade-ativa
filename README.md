@@ -20,9 +20,11 @@ O **Comunidade Ativa** é uma aplicação full-stack focada em facilitar a divul
 
 ### 📸 Demonstração
 <img width="1920" height="913" alt="image" src="https://github.com/user-attachments/assets/c8d3289d-9af0-47f4-b5b3-86a60431461e" />
+
+---
+
+
 <img width="1920" height="912" alt="image" src="https://github.com/user-attachments/assets/89d2c893-7572-4e1b-a35e-2c9274d8b733" />
-
-
 
 
 ### ✨ Principais Funcionalidades
