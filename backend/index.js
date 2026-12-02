@@ -13,7 +13,7 @@ app.use(
 app.use(express.json());
 app.use(routes);
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3333;
 
 async function startServer() {
   try {
@@ -22,7 +22,7 @@ async function startServer() {
       console.log(`Servidor rodando na porta ${PORT}`);
     });
   } catch (error) {
-    console.error("Servidor não iniciado");
+    console.error("Servidor não iniciado", error);
     process.exit(1);
   }
 }

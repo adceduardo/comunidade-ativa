@@ -1,5 +1,5 @@
 const { Router } = require("express");
-const { getTeste } = require("./src/controllers/ads");
+const { getAllAnuncios } = require("./src/controllers/ads");
 
 const routes = Router();
 
@@ -9,6 +9,6 @@ routes.get("/", (req, res) => {
     .send({ status: "ok", message: "API Comunidade Ativa rodando" });
 });
 
-routes.get("/teste", getTeste)
+routes.get("/anuncios", getAllAnuncios)
 
 module.exports = routes;

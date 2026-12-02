@@ -1,5 +1,5 @@
 //Services
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 //Styles
 import "./DashboardContent.css";
@@ -10,6 +10,7 @@ import { CustomButton } from "../CustomButtom/CustomButton";
 import { DashboardHeader } from "./DashboardHeader/DashboardHeader";
 import useEmblaCarousel from "embla-carousel-react";
 import { CardDetails } from "../CardDetails/CardDetails";
+import Api from "../../services/Api";
 
 export function DashBoardContent() {
   const [emblaRef] = useEmblaCarousel({
@@ -18,8 +19,16 @@ export function DashBoardContent() {
   });
 
   const [showCardDetails, setShowCardDetails] = useState(false);
+  const [dataAdCards, setDataAdCards] = useState([]);
 
-  const cards = [1, 2, 3, 4, 5, 6, 7];
+  useEffect(() => {
+    Api.get("/anuncios")
+      .then((res) => {
+        console.log(res.data);
+        setDataAdCards(res.data);
+      })
+      .catch((error) => console.log("aaaa", error.message));
+  }, []);
 
   return (
     <div className="dashboard-container">
@@ -43,9 +52,11 @@ export function DashBoardContent() {
         </div>
         <div className="cards-container" ref={emblaRef}>
           <div className="cards-track">
-            {cards.map((card) => (
+            {dataAdCards.map((cardDetails) => (
               <CardService
                 handleClickDetails={() => setShowCardDetails(!showCardDetails)}
+                key={cardDetails.id}
+                data={cardDetails}
               />
             ))}
           </div>

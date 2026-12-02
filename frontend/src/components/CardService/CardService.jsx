@@ -8,7 +8,8 @@ import { DiYii } from "react-icons/di";
 import { CustomButton } from "../CustomButtom/CustomButton";
 import { FiPlus } from "react-icons/fi";
 
-export function CardService({ handleClickDetails }) {
+export function CardService({ handleClickDetails, data }) {
+  const { title, credits, description, date, type, user } = data;
   return (
     <div className="card">
       <DiYii size={30} className="card-ornament" />
@@ -19,17 +20,14 @@ export function CardService({ handleClickDetails }) {
       </div>
       <div className="card-content">
         <div className="card-presentation">
-          <h3>Aula de Inglês Intermediário</h3>
-          <p>
-            Pratique conversação e gramática. Módulos passo a passo para alunos
-            que já possuem conhecimento moderado
-          </p>
+          <h3>{title}</h3>
+          <p>{description}</p>
         </div>
         <hr></hr>
         <p>
-          João P <span>(Avaliação: 4.8)</span>
+          {user} <span>(Avaliação: 4.8)</span>
         </p>
-        <p className="price">15 créditos</p>
+        <p className="price">{credits} créditos</p>
       </div>
       <CustomButton
         label={"Detalhes"}
