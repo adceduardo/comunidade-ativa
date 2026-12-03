@@ -9,14 +9,21 @@ import { CustomButton } from "../CustomButtom/CustomButton";
 import { FiPlus } from "react-icons/fi";
 
 export function CardService({ handleClickDetails, data }) {
-  const { title, credits, description, date, type, user } = data;
+  const { title, credits, description, user, categories, type } = data;
+
   return (
     <div className="card">
       <DiYii size={30} className="card-ornament" />
       <div className="card-categorie">
-        <p>Teste</p>
-        <p>Aula de</p>
-        <p>Reparos</p>
+        <>
+          <p style={{ background: "var(--text-emphasis)", color: "#000" }}>
+            {type === "DEMANDA" ? "PEDIDO" : type}
+          </p>
+          {categories.length > 0 &&
+            categories.map(({ id_origin, description }) => (
+              <p key={id_origin}>{description}</p>
+            ))}
+        </>
       </div>
       <div className="card-content">
         <div className="card-presentation">

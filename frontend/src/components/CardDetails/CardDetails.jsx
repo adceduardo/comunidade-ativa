@@ -3,36 +3,46 @@ import { IoClose } from "react-icons/io5";
 import { IoMdStar } from "react-icons/io";
 import { CustomButton } from "../CustomButtom/CustomButton";
 import { FiPlus } from "react-icons/fi";
-import { IoMdSend } from "react-icons/io";
 import { AnimatedCard } from "../AnimatedCard/AnimatedCard";
 import { FaHandshake } from "react-icons/fa6";
 
-export function CardDetails({ onClose }) {
+export function CardDetails({ onClose, data }) {
+  const { title, credits, description, type, user, categories } = data;
+
   return (
     <>
-      <AnimatedCard className={`animated-card card-details-container`} onClose={onClose}>
+      <AnimatedCard
+        className={`animated-card card-details-container`}
+        onClose={onClose}
+      >
         {({ requestClose }) => (
           <>
             <div className="header">
               <h3>
-                Detalhes do serviço: <span>Aula de inglês intermediário</span>
+                <span>{title}</span>
               </h3>
               <IoClose size={36} color="red" onClick={requestClose} />
             </div>
             <div className="content">
               <div className="card-info">
                 <div className="card-categorie">
-                  <p>Teste</p>
-                  <p>Aula de</p>
-                  <p>Reparos</p>
+                  <>
+                    <p
+                      style={{
+                        background: "var(--text-emphasis)",
+                        color: "#000",
+                      }}
+                    >
+                      {type === "DEMANDA" ? "PEDIDO" : type}
+                    </p>
+                    {categories.length > 0 &&
+                      categories.map(({ id_origin, description }) => (
+                        <p key={id_origin}>{description}</p>
+                      ))}
+                  </>
                 </div>
                 <div className="info-description-container">
-                  <p className="description">
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                    Quidem sit impedit placeat aspernatur error dolores fugiat!
-                    Repellendus inventore sed amet corporis animi ea et autem
-                    quod aliquam dignissimos, a doloremque?
-                  </p>
+                  <p className="description">{description}</p>
                   <p className="endereco">Local: Rua jetulio vargas 987</p>
                 </div>
               </div>
@@ -45,11 +55,11 @@ export function CardDetails({ onClose }) {
                       fontSize: "var(--fs-xxl)",
                     }}
                   >
-                    15 créditos
+                    {credits} créditos
                   </div>
                   <div className="tag">
                     <p>
-                      Autor: <span>João gomes</span>
+                      Autor: <span>{user}</span>
                     </p>
                     <div className="d-flex mt-1 gap-1">
                       <p>

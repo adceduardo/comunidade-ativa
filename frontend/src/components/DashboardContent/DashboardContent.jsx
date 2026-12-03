@@ -20,6 +20,7 @@ export function DashBoardContent() {
 
   const [showCardDetails, setShowCardDetails] = useState(false);
   const [dataAdCards, setDataAdCards] = useState([]);
+  const [selectedCard, setSelectedCard] = useState(null);
 
   useEffect(() => {
     Api.get("/anuncios")
@@ -27,14 +28,21 @@ export function DashBoardContent() {
         console.log(res.data);
         setDataAdCards(res.data);
       })
-      .catch((error) => console.log("aaaa", error.message));
+      .catch((error) => console.log(error.message));
   }, []);
+
+  const handleClickDetails = (cardIsSelected) => {
+    console.log('selected', cardIsSelected)
+
+    setShowCardDetails(!showCardDetails);
+    setSelectedCard(cardIsSelected);
+  };
 
   return (
     <div className="dashboard-container">
       {showCardDetails && (
         <div className="backdrop-blur">
-          <CardDetails onClose={() => setShowCardDetails(false)} />
+          <CardDetails onClose={() => setShowCardDetails(false)} data={selectedCard}/>
         </div>
       )}
 
@@ -54,7 +62,7 @@ export function DashBoardContent() {
           <div className="cards-track">
             {dataAdCards.map((cardDetails) => (
               <CardService
-                handleClickDetails={() => setShowCardDetails(!showCardDetails)}
+                handleClickDetails={() => handleClickDetails(cardDetails)}
                 key={cardDetails.id}
                 data={cardDetails}
               />
