@@ -25,6 +25,11 @@
   }
 }
 
+.categories-container{
+  overflow: hidden;
+  padding: 16px 0;
+}
+
 .cards-container {
   overflow: hidden;
   padding: 16px;

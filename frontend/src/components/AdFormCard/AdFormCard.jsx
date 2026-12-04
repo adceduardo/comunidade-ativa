@@ -1,3 +1,5 @@
+import Select from "react-select";
+
 //Styles
 import "./AdFormCard.css";
 
@@ -83,6 +85,7 @@ export function AdFormCard({ mode = "add", onClose, dataForm }) {
                     required,
                     col = "col-12",
                     type,
+                    options,
                   }) => {
                     const errorMessage = errors[name];
 
@@ -116,6 +119,14 @@ export function AdFormCard({ mode = "add", onClose, dataForm }) {
                             placeholder={placeholder}
                             value={formData[name] ?? ""}
                           ></textarea>
+                        )}
+
+                        {type === "select" && (
+                          <Select
+                            options={options}
+                            classNamePrefix="custom-select"
+                            isSearchable={false}
+                          ></Select>
                         )}
 
                         {errorMessage && (
